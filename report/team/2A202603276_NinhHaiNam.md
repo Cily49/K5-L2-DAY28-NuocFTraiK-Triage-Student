@@ -6,10 +6,10 @@
 
 ## Việc đã thực hiện
 
-- **T5 – Sửa nhãn:** Phụ trách `ket-qua/fixes.csv`, rà soát giới hạn 30 thao tác và căn cứ sửa được ghi trong báo cáo nhóm. Tệp có đủ 30 thao tác, gồm sửa class, xóa nhãn thừa, sửa kích thước, gộp/tách track và sửa hướng.
-- **Điều phối:** Theo dõi các mốc nộp và nhắc nhóm giữ đúng quy định bảo mật dữ liệu. Nhóm có 4 thành viên nên P3 kiêm nhiệm điều phối theo phân công trong `TEAM.md`.
-- **Tổng hợp:** Đối chiếu các thao tác sửa với phần “Căn cứ sửa nhãn” và danh sách lỗi còn tồn tại trong `report/team/group_report.md`.
+- **T5 – Sửa nhãn:** Giữ bảng 30 thao tác sửa nhãn và đối chiếu căn cứ theo điểm LiDAR, kích thước ổn định trong track và quỹ đạo. [Bảng sửa nhãn](../../ket-qua/fixes.csv) · [Căn cứ](../../ket-qua/decision.md#căn-cứ-30-thao-tác-sửa-nhãn)
+- Kiểm thứ tự các thao tác tách rồi gộp ID. Hai cặp tráo ID cần tổng cộng 8 thao tác để khôi phục hai quỹ đạo liên tục.
+- **Điều phối:** Theo dõi mốc nộp bản sửa nhãn và các mốc hoàn tất hồ sơ theo phân công P3 kiêm Điều phối của nhóm 4 người.
 
 ## Kiểm chứng và điều đã học
 
-`fixes.csv` có đúng 30 thao tác, không vượt giới hạn của bài. Báo cáo nhóm ghi rõ các thao tác dựa trên điểm LiDAR, chuyển động của track nhãn hoặc tính nhất quán trong track; không sửa nhãn chỉ để khớp dự đoán. Một số lỗi như thiếu hộp và nhãn lệch frame không thể xử lý bằng các thao tác hiện có nên được ghi thành khuyến nghị. Tôi học được rằng sửa nhãn cần dựa trên bằng chứng độc lập và phải ghi lại cả phần chưa thể sửa, thay vì cố làm cho bộ nhãn khớp với mô hình.
+`fixes.csv` có 30 thao tác. Tám thao tác `delete_label` nhắm vào tám track không có điểm LiDAR trong 5/5 frame, ngoài các cửa sổ mất cung và đoạn lệch frame đã khoanh vùng. Kiểm các điều kiện này cùng nhau giúp giảm nguy cơ xóa nhầm hộp của vật trong vùng cảm biến suy hao. Điểm khôi phục chất lượng nhãn đang chờ kết quả tổng hợp từ coach. Tôi học được rằng cần kiểm cả bằng chứng hình học và điều kiện cảm biến trước khi xóa nhãn; khi chưa có kết quả chấm cuối, không nên tự kết luận mức cải thiện.

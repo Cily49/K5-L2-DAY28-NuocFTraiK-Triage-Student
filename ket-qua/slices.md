@@ -21,7 +21,7 @@ Mỗi ô recall ghi tỉ lệ và tử số / mẫu số. Lát có mẫu số d�
 | 8–29 điểm | 8 ≤ n < 30 | 92,8% (1637/1764) | 89,3% (1576/1764) | −3,5 điểm |
 | 30–99 điểm | 30 ≤ n < 100 | 93,2% (1615/1732) | 86,1% (1492/1732) | −7,1 điểm: v2 bỏ sót cả hộp có nhiều điểm |
 | ≥ 100 điểm | n ≥ 100 | 97,0% (2358/2432) | 94,5% (2299/2432) | −2,4 điểm |
-| Gần khoảng đứt dữ liệu | trong vòng 1 frame quanh một khoảng đứt (`ego.T[k] = null`, k > 0) | 89,9% (968/1077) | 85,7% (923/1077) | −4,2 điểm, ngang mức chung (−3,6). Khoảng đứt không làm v2 tệ hơn v1 |
+| Gần khoảng đứt dữ liệu | trong vòng 1 frame quanh một khoảng đứt (`ego.T[k] = null`, k > 0) | 89,9% (968/1077) | 85,7% (923/1077) | −4,2 điểm, gần mức chung (−3,6). Lát gộp chưa cho thấy mức suy giảm tập trung mạnh quanh khoảng đứt |
 | Xa khoảng đứt | cách khoảng đứt > 2 frame | 81,8% (4350/5321) | 78,3% (4164/5321) | −3,5 điểm |
 
 ## Lát nhóm tự chọn
@@ -35,13 +35,13 @@ Mỗi ô recall ghi tỉ lệ và tử số / mẫu số. Lát có mẫu số d�
 | Class 5 theo sequence | seq01 / 02 / 03 / 04 / 05 | 87,4% (132/151) · 88,9% (96/108) · 74,5% (70/94) · 80,8% (59/73) · 87,5% (84/96) | 39,1% (59/151) · 41,7% (45/108) · 36,2% (34/94) · 38,4% (28/73) · 67,7% (65/96) | Giảm ở cả 5 sequence, không phải lỗi của riêng một sequence |
 | seq03 frame 22–30 | ngay sau khoảng đứt ở frame 21 | 7,6% (9/118) | 7,6% (9/118) | Gần như toàn bộ hộp nhãn bị bỏ sót ở cả hai bản. Xem phân tích thời gian |
 | 4 cửa sổ mất cung góc | seq01 f40–54, seq03 f38–50, seq04 f10–24, seq05 f38–52 | 62,6% (979/1565) | 60,4% (946/1565) | Thấp ở cả hai bản |
-| Ngoài hai vùng trên | phần còn lại | 91,5% (4695/5133) | 87,3% (4483/5133) | −4,1 điểm: phần suy giảm của v2 nằm ở dữ liệu “sạch” |
+| Ngoài hai vùng trên | phần còn lại | 91,5% (4695/5133) | 87,3% (4483/5133) | −4,1 điểm, chiếm 212/245 lượt mất khớp. Lát này loại hai vùng đã phát hiện bất thường |
 
 ## So cùng hộp nhãn giữa hai bản
 
 - 245 hộp nhãn được v1 khớp nhưng v2 bỏ sót, và 0 hộp được v2 khớp mà v1 bỏ sót. Con số 245 bằng đúng chênh lệch TP (5683 − 5438).
 - Theo class, 245 hộp này gồm: class 5 có 210 hộp (85,7%), class 1 có 21, class 4 có 14.
-- Theo số điểm, 243/245 hộp có ≥ 8 điểm LiDAR, 1 hộp có 1–7 điểm, 1 hộp có 0 điểm. Vật được cảm biến nhìn thấy rõ, nên phần mất này không do cảm biến.
+- Theo số điểm, 243/245 hộp có ≥ 8 điểm LiDAR, 1 hộp có 1–7 điểm, 1 hộp có 0 điểm. Mất khớp hiếm khi đi cùng số điểm cực thấp theo ngưỡng này. Cần kiểm phân bố điểm, độ che khuất và chất lượng nhãn để tách ảnh hưởng cảm biến, nhãn và mô hình.
 
 ## Lát nào suy giảm nhiều nhất từ v1 sang v2?
 
@@ -62,7 +62,7 @@ Class 5 giảm 40,2 điểm (441/522 → 231/522) và chiếm 210/245 hộp bị
 | Frame 20–39 | 83,2% (1808/2174) | 79,2% (1722/2174) | −4,0 điểm |
 | Frame 40–59 | 76,9% (1448/1884) | 74,6% (1406/1884) | −2,2 điểm |
 
-- Recall giảm dần về cuối sequence ở **cả hai bản**. Nguyên nhân là các cửa sổ mất cung góc (seq01, 03, 05 đều rơi vào frame 38–54), không phải mô hình.
+- Recall giảm dần về cuối sequence ở **cả hai bản**. Các cửa sổ mất cung góc ở seq01, 03 và 05 tập trung trong frame 38–54 và là một yếu tố có thể giải thích xu hướng này. Để định lượng, tính lại recall ba đoạn thời gian sau khi loại các cửa sổ đã khoanh vùng.
 - Có ba loại cụm “nhiều track cùng lỗi trong cùng frame”, mỗi loại khác hình dạng:
   1. **seq03 f22–30** (sau khoảng đứt ở frame 21): 33 hộp bị bỏ sót ở f22, giảm dần còn 4–10 hộp mỗi frame. v1 và v2 giống hệt nhau. Nhãn khớp dự đoán ở frame f+1. Mã PRC.
   2. **Cửa sổ mất cung góc**: seq04 f10–24 có 8–31 hộp bị bỏ sót mỗi frame, seq05 f42–46 có 10–22, seq03 f43–50 có 10–15, seq01 f40–54 có 7–16. v1 gần bằng v2. Mã SNS.
