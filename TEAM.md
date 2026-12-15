@@ -1,11 +1,14 @@
 # Thành viên và phân công · Day 28
 
-- Tên nhóm
-- Mã nhóm dùng cho evalkit và giao diện
+- Tên nhóm: NuocFTraiK
+- Mã nhóm dùng cho evalkit và giao diện: `NUOCFTRAIK` (mẫu 40 trong `ket-qua/sample40.json`)
 
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Lê Bình | | P1 Trưởng đánh giá | T2–T3: `metrics_repro.md`, `slices.md`; dựng script phân tích dùng chung cho T4–T5 (có trợ lý AI hỗ trợ, coach cho phép) |
+| | | P2 Trưởng phân loại | |
+| | | P3 Trưởng sửa nhãn (kiêm Điều phối nếu nhóm 4 người) | |
+| | | P4 Trưởng báo cáo | |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
