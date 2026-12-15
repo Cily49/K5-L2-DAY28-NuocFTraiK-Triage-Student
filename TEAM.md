@@ -5,10 +5,10 @@
 
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| Lê Bình | | P1 Trưởng đánh giá | T2–T3: `metrics_repro.md`, `slices.md`; dựng script phân tích dùng chung cho T4–T5 (có trợ lý AI hỗ trợ, coach cho phép) |
-| | | P2 Trưởng phân loại | |
-| | | P3 Trưởng sửa nhãn (kiêm Điều phối nếu nhóm 4 người) | |
-| | | P4 Trưởng báo cáo | |
+| Lê Tiến Bình | 2A202603346 | P1 Trưởng đánh giá | T2–T3: `metrics_repro.md`, `slices.md`; dựng script phân tích dùng chung cho T4–T5 (có trợ lý AI hỗ trợ, coach cho phép) |
+| Chu Tuấn Ngọc | 2A202603234 | P2 Trưởng phân loại | T4, đối chiếu mẫu 40 episode, hợp nhất `triage.json` và kiểm bằng chứng có số. |
+| Ninh Hải Nam | 2A202603276 | P3 Trưởng sửa nhãn kiêm Điều phối | T5, giữ `fixes.csv`, kiểm bằng chứng LiDAR và theo dõi các mốc nộp. |
+| Trần Thu Huyền | 2A202603274 | P4 Trưởng báo cáo | T6, tổng hợp báo cáo nhóm, `decision.md` và `present.pdf`. |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
