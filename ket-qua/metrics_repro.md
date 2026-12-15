@@ -25,7 +25,7 @@ Phép thử độ nhạy theo ngưỡng IoU chạy bằng API `evalkit` (`load_s
 
 Recall = TP / số hộp nhãn. Precision = TP / số hộp dự đoán. IDSW và Frag là số đếm sự kiện.
 
-Số của đội mô hình tái lập đúng cả 12 ô (8 ô gộp ở trên và 2 × 5 sequence ở dưới). Chênh lệch v1 → v2 là −3,6 điểm phần trăm recall (−245 TP trên cùng 6816 hộp nhãn), −1,0 điểm precision (96,83% → 95,86%), IDSW +45 (49 → 94), Frag +18.
+Các số gộp của nhóm khớp số công bố ở độ chính xác hiển thị. Hai bảng tiếp theo ghi kết quả riêng của 5 sequence cho mỗi phiên bản. Chênh lệch v1 → v2 là −3,6 điểm phần trăm recall (−245 TP trên cùng 6816 hộp nhãn), −1,0 điểm precision (96,83% → 95,86%), IDSW +45 (49 → 94), Frag +18.
 
 ## Theo sequence (v1)
 
@@ -66,4 +66,4 @@ Cả 5 sequence đều giảm recall từ v1 sang v2: −4,9 / −5,2 / −3,8 /
 - Có xét class không: không. Class chỉ dùng để dựng episode `cls`.
 - Cách gộp sequence: cộng TP, số hộp nhãn và số hộp dự đoán của 5 sequence rồi mới chia (micro-average), không lấy trung bình recall từng sequence.
 - Không có số nào lệch so với công bố. Đổi ngưỡng IoU trong khoảng 0,1–0,5 thì chênh lệch v1 → v2 vẫn giữ quanh 3,5–3,6 điểm. Vậy kết luận “v2 giảm recall” không do chọn ngưỡng. Đếm IDSW theo frame liền kề thì số giảm còn khoảng một nửa (27 và 51), nhưng tỉ lệ v2/v1 vẫn khoảng 1,9 lần. Cách đếm không đổi kết luận v2 đổi ID nhiều hơn.
-- Phép đo bổ sung (cùng hộp nhãn, cùng frame): 245 hộp nhãn được v1 khớp nhưng v2 bỏ sót, và 0 hộp theo chiều ngược lại. Vì nhãn dùng chung cho cả hai bản, lỗi nhãn không tạo ra chênh lệch v1 → v2. Phân tích chi tiết ở `slices.md`.
+- Phép đo bổ sung (cùng hộp nhãn, cùng frame): 245 hộp nhãn chuyển từ khớp ở v1 sang bỏ sót ở v2, và 0 hộp theo chiều ngược lại. Phép đo giữ cố định nhãn và định vị phần suy giảm quan sát được. Hai phiên bản có thể phản ứng khác nhau với một lỗi nhãn chung. Phân tích chi tiết ở `slices.md`.
