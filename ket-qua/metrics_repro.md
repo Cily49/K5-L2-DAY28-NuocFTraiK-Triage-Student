@@ -1,56 +1,69 @@
-# Tái lập số liệu · NuocFTraiK
+# Tái lập số liệu — Nhóm NuocFTraiK
 
-Chạy từ thư mục gốc sau khi `check_setup.py` báo sẵn sàng.
+Lệnh đã chạy (dán nguyên văn):
 
-```sh
-.venv/bin/python -m evalkit --metrics all --v1
-.venv/bin/python -m evalkit --metrics all
-.venv/bin/python -m evalkit --metrics all --v1 --iou 0.5
-.venv/bin/python -m evalkit --metrics all --iou 0.5
-.venv/bin/python -m evalkit --metrics all --v1 --consecutive-idsw
-.venv/bin/python -m evalkit --metrics all --consecutive-idsw
+```
+python -m evalkit --metrics all --v1
+python -m evalkit --metrics all
+python -m evalkit --metrics all --consecutive-idsw
 ```
 
-## Kết quả gộp năm sequence
+Phép thử độ nhạy theo ngưỡng IoU chạy bằng API `evalkit` (`load_seq`, `match_all`, `summarize`) với `iou` = 0,1 / 0,3 / 0,5 / 0,7 cho cả v1 và v2. Kết quả ở bảng cuối.
 
-| Chỉ số | Công bố v1 | Đo v1 | Công bố v2 | Đo v2 | Chênh lệch đo so với công bố | v2 trừ v1 |
-| --- | ---: | ---: | ---: | ---: | --- | ---: |
-| Recall | 83,38% | 83,38% (5683/6816) | 79,78% | 79,78% (5438/6816) | 0,00 điểm % ở độ chính xác công bố | −3,59 điểm % |
-| Precision | 96,83% | 96,83% (5683/5869) | 95,86% | 95,86% (5438/5673) | 0,00 điểm % ở độ chính xác công bố | −0,97 điểm % |
-| IDSW | 49 | 49 | 94 | 94 | 0 sự kiện | +45 |
-| Frag | 207 | 207 | 225 | 225 | 0 sự kiện | +18 |
+## Gộp 5 sequence
+
+| Chỉ số | Bản | Đội mô hình công bố | Nhóm đo | Chênh lệch | Tử số / mẫu số | Giải thích chênh lệch |
+| --- | --- | --- | --- | --- | --- | --- |
+| Recall | v1 | 83,4% | 83,4% | 0 | 5683 / 6816 | Khớp. Cùng giao thức: BEV IoU ≥ 0,3, tham lam, không xét class, cộng tử số và mẫu số rồi mới chia |
+| Recall | v2 | 79,8% | 79,8% | 0 | 5438 / 6816 | Khớp |
+| Precision | v1 | 96,8% | 96,8% | 0 | 5683 / 5869 | Khớp |
+| Precision | v2 | 95,9% | 95,9% | 0 | 5438 / 5673 | Khớp |
+| IDSW | v1 | 49 | 49 | 0 | 49 lần | Đếm trên mỗi track nhãn: pred ID của lần khớp khác pred ID của lần khớp gần nhất trước đó (kể cả khi giữa hai lần khớp có frame bị miss) |
+| IDSW | v2 | 94 | 94 | 0 | 94 lần | Như trên |
+| Frag | v1 | 207 | 207 | 0 | 207 đoạn | Trên mỗi track nhãn: số đoạn frame khớp liên tiếp trừ 1, cộng lại |
+| Frag | v2 | 225 | 225 | 0 | 225 đoạn | Như trên |
+
+Recall = TP / số hộp nhãn. Precision = TP / số hộp dự đoán. IDSW và Frag là số đếm sự kiện.
+
+Số của đội mô hình tái lập đúng cả 12 ô (8 ô gộp ở trên và 2 × 5 sequence ở dưới). Chênh lệch v1 → v2 là −3,6 điểm phần trăm recall (−245 TP trên cùng 6816 hộp nhãn), −1,0 điểm precision (96,83% → 95,86%), IDSW +45 (49 → 94), Frag +18.
 
 ## Theo sequence (v1)
 
-| Sequence | Hộp nhãn | Dự đoán | TP | Recall | Precision | IDSW | Frag |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| sequence_01 | 1662 | 1450 | 1431 | 86,10% | 98,69% | 18 | 57 |
-| sequence_02 | 1079 | 987 | 987 | 91,47% | 100,00% | 0 | 26 |
-| sequence_03 | 1155 | 1006 | 869 | 75,24% | 86,38% | 12 | 33 |
-| sequence_04 | 1422 | 1125 | 1110 | 78,06% | 98,67% | 10 | 50 |
-| sequence_05 | 1498 | 1301 | 1286 | 85,85% | 98,85% | 9 | 41 |
+| Sequence | Số hộp nhãn | Số hộp dự đoán | TP | Recall | Precision | IDSW | Frag |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| sequence_01 | 1662 | 1450 | 1431 | 86,1% | 98,7% | 18 | 57 |
+| sequence_02 | 1079 | 987 | 987 | 91,5% | 100,0% | 0 | 26 |
+| sequence_03 | 1155 | 1006 | 869 | 75,2% | 86,4% | 12 | 33 |
+| sequence_04 | 1422 | 1125 | 1110 | 78,1% | 98,7% | 10 | 50 |
+| sequence_05 | 1498 | 1301 | 1286 | 85,8% | 98,8% | 9 | 41 |
 
 ## Theo sequence (v2)
 
-| Sequence | Hộp nhãn | Dự đoán | TP | Recall | Precision | IDSW | Frag |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| sequence_01 | 1662 | 1378 | 1350 | 81,23% | 97,97% | 25 | 62 |
-| sequence_02 | 1079 | 941 | 931 | 86,28% | 98,94% | 11 | 32 |
-| sequence_03 | 1155 | 969 | 825 | 71,43% | 85,14% | 22 | 34 |
-| sequence_04 | 1422 | 1099 | 1071 | 75,32% | 97,45% | 20 | 54 |
-| sequence_05 | 1498 | 1286 | 1261 | 84,18% | 98,06% | 16 | 43 |
+| Sequence | Số hộp nhãn | Số hộp dự đoán | TP | Recall | Precision | IDSW | Frag |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| sequence_01 | 1662 | 1378 | 1350 | 81,2% | 98,0% | 25 | 62 |
+| sequence_02 | 1079 | 941 | 931 | 86,3% | 98,9% | 11 | 32 |
+| sequence_03 | 1155 | 969 | 825 | 71,4% | 85,1% | 22 | 34 |
+| sequence_04 | 1422 | 1099 | 1071 | 75,3% | 97,5% | 20 | 54 |
+| sequence_05 | 1498 | 1286 | 1261 | 84,2% | 98,1% | 16 | 43 |
 
-## Giao thức và kiểm độ nhạy
+Cả 5 sequence đều giảm recall từ v1 sang v2: −4,9 / −5,2 / −3,8 / −2,8 / −1,6 điểm. Suy giảm không dồn vào một sequence.
 
-- Ghép tham lam một-một trong từng frame với BEV IoU ≥ 0,3, IoU cao nhất trước, không lọc theo class. Cộng tử số và mẫu số qua năm sequence rồi chia. Recall dùng số hộp nhãn và precision dùng số hộp dự đoán làm mẫu số.
-- IDSW cộng các lần đổi ID dự đoán so với lần khớp gần nhất trên cùng track nhãn, kể cả qua đoạn bỏ sót. Frag cộng số đoạn khớp liên tiếp trừ một trên các track có khớp.
-- Nếu chỉ đếm đổi ID giữa hai lần khớp ở hai frame liền kề, số lượt là 27 (v1) và 51 (v2). Mức tăng giảm từ 45 xuống 24 lượt. Kết luận về chiều tăng giữ nguyên.
+## Độ nhạy theo giao thức
 
-| Chỉ số ở BEV IoU ≥ 0,5 | v1 | v2 | v2 trừ v1 |
-| --- | ---: | ---: | ---: |
-| Recall | 82,13% (5598/6816) | 78,62% (5359/6816) | −3,51 điểm % |
-| Precision | 95,38% (5598/5869) | 94,47% (5359/5673) | −0,92 điểm % |
-| IDSW | 48 | 92 | +44 |
-| Frag | 221 | 233 | +12 |
+| Thay đổi một yếu tố | Recall v1 | Recall v2 | Chênh lệch v2 − v1 | IDSW v1 → v2 | Frag v1 → v2 |
+| --- | --- | --- | --- | --- | --- |
+| IoU 0,1 | 83,7% (5704/6816) | 80,1% (5459/6816) | −3,6 điểm | 51 → 96 | 204 → 222 |
+| **IoU 0,3 (công bố)** | 83,4% (5683/6816) | 79,8% (5438/6816) | −3,6 điểm | 49 → 94 | 207 → 225 |
+| IoU 0,5 | 82,1% (5598/6816) | 78,6% (5359/6816) | −3,5 điểm | 48 → 92 | 221 → 233 |
+| IoU 0,7 | 70,3% (4792/6816) | 66,2% (4509/6816) | −4,2 điểm | 47 → 87 | 345 → 329 |
+| IDSW chỉ đếm khi lần khớp trước ở frame liền kề (`--consecutive-idsw`) | — | — | — | 27 → 51 | — |
 
-Recall v2 thấp hơn v1 ở cả hai ngưỡng IoU. Số liệu tham chiếu lấy từ thẻ báo cáo đi kèm gói.
+## Giao thức đã kiểm
+
+- Ngưỡng IoU: BEV IoU ≥ 0,3, hộp xoay, bỏ qua z và h (`iou_bev`).
+- Cách khớp: tham lam theo IoU giảm dần trong từng frame, mỗi hộp nhãn và mỗi hộp dự đoán dùng tối đa một lần.
+- Có xét class không: không. Class chỉ dùng để dựng episode `cls`.
+- Cách gộp sequence: cộng TP, số hộp nhãn và số hộp dự đoán của 5 sequence rồi mới chia (micro-average), không lấy trung bình recall từng sequence.
+- Không có số nào lệch so với công bố. Đổi ngưỡng IoU trong khoảng 0,1–0,5 thì chênh lệch v1 → v2 vẫn giữ quanh 3,5–3,6 điểm. Vậy kết luận “v2 giảm recall” không do chọn ngưỡng. Đếm IDSW theo frame liền kề thì số giảm còn khoảng một nửa (27 và 51), nhưng tỉ lệ v2/v1 vẫn khoảng 1,9 lần. Cách đếm không đổi kết luận v2 đổi ID nhiều hơn.
+- Phép đo bổ sung (cùng hộp nhãn, cùng frame): 245 hộp nhãn được v1 khớp nhưng v2 bỏ sót, và 0 hộp theo chiều ngược lại. Vì nhãn dùng chung cho cả hai bản, lỗi nhãn không tạo ra chênh lệch v1 → v2. Phân tích chi tiết ở `slices.md`.
